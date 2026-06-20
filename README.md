@@ -40,6 +40,3 @@ TrackMyTrader/
    ├─ icons/
    └─ images/
 ```
-# TradingHub
-# TradingHub
-# Traging_Hub
