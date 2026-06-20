@@ -42,3 +42,4 @@ TrackMyTrader/
 ```
 # TradingHub
 # TradingHub
+# Traging_Hub
