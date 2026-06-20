@@ -41,3 +41,4 @@ TrackMyTrader/
    └─ images/
 ```
 # TradingHub
+# TradingHub
