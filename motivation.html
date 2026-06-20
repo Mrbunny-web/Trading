@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Motivation | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <!-- ============================= -->
+    <!-- Sidebar -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>TrackMyTrader</h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="roadmap.html">🗺 Roadmap</a></li>
+        <li><a href="resources.html">📚 Resources</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="rewards.html">🏆 Rewards</a></li>
+        <li class="active"><a href="motivation.html">🔥 Motivation</a></li>
+        <li><a href="settings.html">⚙ Settings</a></li>
+
+      </ul>
+
+    </aside>
+
+    <!-- ============================= -->
+    <!-- Main Content -->
+    <!-- ============================= -->
+
+    <main class="dashboard-main">
+
+      <!-- ============================= -->
+      <!-- Top Navbar -->
+      <!-- ============================= -->
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>Motivation Hub</h1>
+
+          <p>Build discipline, consistency, and a winning trading mindset.</p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <span id="userLevel">Level 1</span>
+
+        </div>
+
+      </header>
+
+      <!-- ============================= -->
+      <!-- Daily Motivation Card -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🔥 Daily Motivation</h2>
+
+        <blockquote id="dailyMotivationQuote">
+
+          "Discipline beats motivation when motivation fades."
+
+        </blockquote>
+
+        <button id="newMotivationQuote" class="primary-btn">
+          New Quote
+        </button>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Mindset Categories -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🧠 Trading Mindset Categories</h2>
+
+        <div class="filter-buttons">
+
+          <button class="secondary-btn">All</button>
+          <button class="secondary-btn">Discipline</button>
+          <button class="secondary-btn">Risk Control</button>
+          <button class="secondary-btn">Patience</button>
+          <button class="secondary-btn">Consistency</button>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Motivation Cards -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>💡 Core Trading Principles</h2>
+
+        <div class="reward-grid">
+
+          <div class="reward-card">
+            <h3>📉 Risk Management First</h3>
+            <p>Never risk more than you can afford to lose.</p>
+          </div>
+
+          <div class="reward-card">
+            <h3>⏳ Patience Wins</h3>
+            <p>Wait for high-probability setups only.</p>
+          </div>
+
+          <div class="reward-card">
+            <h3>📊 Follow Your Strategy</h3>
+            <p>Consistency beats random decisions.</p>
+          </div>
+
+          <div class="reward-card">
+            <h3>🧠 Control Emotions</h3>
+            <p>Fear and greed destroy accounts.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Mindset Tracker -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📈 Daily Mindset Tracker</h2>
+
+        <div class="goal-list">
+
+          <div class="goal-item">
+            <span>✔ Followed Trading Plan</span>
+            <span>0%</span>
+          </div>
+
+          <div class="goal-item">
+            <span>✔ Avoided Emotional Trades</span>
+            <span>0%</span>
+          </div>
+
+          <div class="goal-item">
+            <span>✔ Risk Managed Every Trade</span>
+            <span>0%</span>
+          </div>
+
+          <div class="goal-item">
+            <span>✔ No Revenge Trading</span>
+            <span>0%</span>
+          </div>
+
+        </div>
+
+      </section><!-- ============================= -->
+      <!-- Motivation Stats -->
+      <!-- ============================= -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <h4>Discipline Score</h4>
+          <h2 id="disciplineScore">0%</h2>
+          <small>Based on daily behavior</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Consistency Streak</h4>
+          <h2 id="consistencyStreak">0 Days</h2>
+          <small>Stay active daily</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Mindset Rating</h4>
+          <h2 id="mindsetRating">Beginner</h2>
+          <small>Trading psychology level</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Focus Level</h4>
+          <h2 id="focusLevel">Low</h2>
+          <small>Improves with practice</small>
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Weekly Mindset Score -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📊 Weekly Mindset Score</h2>
+
+        <div class="chart-placeholder">
+
+          <div class="bar" style="height:40%;"></div>
+          <div class="bar" style="height:55%;"></div>
+          <div class="bar" style="height:70%;"></div>
+          <div class="bar" style="height:60%;"></div>
+          <div class="bar" style="height:80%;"></div>
+          <div class="bar" style="height:90%;"></div>
+          <div class="bar" style="height:75%;"></div>
+
+        </div>
+
+        <div class="chart-labels">
+
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+          <span>Sun</span>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Achievement Badges -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🏅 Motivation Achievements</h2>
+
+        <div class="achievement-grid">
+
+          <div class="achievement unlocked">
+            🥉
+            <h4>First Step</h4>
+            <p>Complete your first mindset task</p>
+          </div>
+
+          <div class="achievement locked">
+            🥈
+            <h4>Emotion Master</h4>
+            <p>Control emotions for 7 days</p>
+          </div>
+
+          <div class="achievement locked">
+            🥇
+            <h4>Disciplined Trader</h4>
+            <p>Maintain 30-day streak</p>
+          </div>
+
+          <div class="achievement locked">
+            👑
+            <h4>Mindset Champion</h4>
+            <p>Master all psychology levels</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Motivation Log -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📜 Motivation Log</h2>
+
+        <table class="progress-table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Action</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+
+          <tbody id="motivationLog">
+
+            <tr>
+              <td>-</td>
+              <td>No activity yet</td>
+              <td>0%</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Quick Actions -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>⚙ Daily Actions</h2>
+
+        <div class="button-group">
+
+          <button id="logPositiveAction" class="primary-btn">
+            + Log Positive Action
+          </button>
+
+          <button id="resetMindset" class="secondary-btn">
+            🔄 Reset Tracker
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Navigation -->
+      <!-- ============================= -->
+
+      <section class="roadmap-navigation">
+
+        <a href="rewards.html" class="secondary-btn">
+          ← Rewards
+        </a>
+
+        <a href="settings.html" class="primary-btn">
+          Settings →
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ============================= -->
+  <!-- Toast Notification -->
+  <!-- ============================= -->
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ============================= -->
+  <!-- Footer -->
+  <!-- ============================= -->
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>TrackMyTrader</h3>
+
+      <p>Mindset builds mastery.</p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">Dashboard</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="progress.html">Progress</a>
+      <a href="settings.html">Settings</a>
+
+    </div>
+
+  </footer>
+
+  <!-- ============================= -->
+  <!-- Scripts -->
+  <!-- ============================= -->
+
+  <script src="data/roadmap.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

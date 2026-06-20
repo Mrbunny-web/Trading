@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rewards | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <!-- ============================= -->
+    <!-- Sidebar -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>TrackMyTrader</h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="roadmap.html">🗺 Roadmap</a></li>
+        <li><a href="resources.html">📚 Resources</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li class="active"><a href="rewards.html">🏆 Rewards</a></li>
+        <li><a href="motivation.html">🔥 Motivation</a></li>
+        <li><a href="settings.html">⚙ Settings</a></li>
+
+      </ul>
+
+    </aside>
+
+    <!-- ============================= -->
+    <!-- Main Content -->
+    <!-- ============================= -->
+
+    <main class="dashboard-main">
+
+      <!-- ============================= -->
+      <!-- Top Navbar -->
+      <!-- ============================= -->
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>Rewards Center</h1>
+
+          <p>Earn Tradepoints, unlock achievements, and level up your trading journey.</p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <span id="userLevel">Level 1</span>
+
+        </div>
+
+      </header>
+
+      <!-- ============================= -->
+      <!-- Tradepoints Wallet -->
+      <!-- ============================= -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <h4>Total Tradepoints</h4>
+          <h2 id="totalTradepoints">0</h2>
+          <small>Your earning balance</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Available to Spend</h4>
+          <h2 id="availablePoints">0</h2>
+          <small>Ready to redeem</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Spent Points</h4>
+          <h2 id="spentPoints">0</h2>
+          <small>Lifetime usage</small>
+        </div>
+
+        <div class="stat-card">
+          <h4>Reward Level</h4>
+          <h2 id="rewardLevel">Beginner</h2>
+          <small>Based on activity</small>
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Reward Shop Header -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🛒 Reward Shop</h2>
+
+        <p>Spend your Tradepoints on learning boosts, badges, and premium features.</p>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Reward Categories -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🎁 Categories</h2>
+
+        <div class="filter-buttons">
+
+          <button class="secondary-btn">All</button>
+          <button class="secondary-btn">Learning Boost</button>
+          <button class="secondary-btn">Badges</button>
+          <button class="secondary-btn">Streaks</button>
+          <button class="secondary-btn">Premium</button>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Featured Rewards -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🔥 Featured Rewards</h2>
+
+        <div class="reward-grid">
+
+          <div class="reward-card">
+            <h3>📘 Extra Lesson Unlock</h3>
+            <p>Unlock bonus advanced Forex lesson.</p>
+            <span class="cost">100 TP</span>
+          </div>
+
+          <div class="reward-card">
+            <h3>⚡ XP Boost</h3>
+            <p>Earn 2x XP for next 3 lessons.</p>
+            <span class="cost">150 TP</span>
+          </div>
+
+          <div class="reward-card">
+            <h3>🔥 Streak Saver</h3>
+            <p>Protect your study streak for 1 missed day.</p>
+            <span class="cost">120 TP</span>
+          </div>
+
+          <div class="reward-card">
+            <h3>🏅 Custom Badge</h3>
+            <p>Unlock a special profile badge.</p>
+            <span class="cost">200 TP</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Locked Premium Rewards -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🔒 Premium Rewards</h2>
+
+        <div class="reward-grid">
+
+          <div class="reward-card locked">
+            <h3>📊 Advanced Analytics</h3>
+            <p>Unlock deep trading insights dashboard.</p>
+            <span class="cost">500 TP</span>
+          </div>
+
+          <div class="reward-card locked">
+            <h3>🤖 AI Trading Tips</h3>
+            <p>Daily AI-based trading suggestions.</p>
+            <span class="cost">750 TP</span>
+          </div>
+
+          <div class="reward-card locked">
+            <h3>💎 Pro Trader Badge</h3>
+            <p>Elite recognition badge for mastery.</p>
+            <span class="cost">1000 TP</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Reward Info Panel -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📌 How Rewards Work</h2>
+
+        <ul class="tips-list">
+
+          <li>📈 Earn Tradepoints by completing lessons</li>
+          <li>🎯 Maintain streaks for bonus rewards</li>
+          <li>🏆 Unlock achievements for extra points</li>
+          <li>💰 Spend points in Reward Shop</li>
+          <li>⚡ Higher levels unlock premium rewards</li>
+
+        </ul>
+
+      </section><!-- ============================= -->
+      <!-- Reward History -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📜 Reward History</h2>
+
+        <table class="progress-table">
+
+          <thead>
+
+            <tr>
+              <th>Date</th>
+              <th>Reward</th>
+              <th>Cost</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="rewardHistory">
+
+            <tr>
+              <td>-</td>
+              <td>No rewards claimed yet</td>
+              <td>0 TP</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Achievement Badges -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🏅 Achievement Badges</h2>
+
+        <div class="achievement-grid">
+
+          <div class="achievement unlocked">
+            🥉
+            <h4>First Reward</h4>
+            <p>Claim your first reward</p>
+          </div>
+
+          <div class="achievement locked">
+            🥈
+            <h4>Big Spender</h4>
+            <p>Spend 500 Tradepoints</p>
+          </div>
+
+          <div class="achievement locked">
+            🥇
+            <h4>Reward Master</h4>
+            <p>Claim 10 rewards</p>
+          </div>
+
+          <div class="achievement locked">
+            👑
+            <h4>Elite Trader</h4>
+            <p>Unlock all premium rewards</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Daily Reward Spin -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>🎡 Daily Reward Spin</h2>
+
+        <p>Spin once per day to earn bonus Tradepoints.</p>
+
+        <div class="spin-wheel">
+
+          <button id="spinRewardBtn" class="primary-btn">
+            🎯 Spin Now
+          </button>
+
+          <p id="spinResult">
+            Good luck!
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Progress Unlocks -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>📈 Progress Unlocks</h2>
+
+        <ul class="tips-list">
+
+          <li>🔓 Level 5 → Unlock XP Boost rewards</li>
+          <li>🔓 Level 10 → Unlock premium analytics</li>
+          <li>🔓 500 TP → Unlock streak saver tools</li>
+          <li>🔓 1000 TP → Unlock elite trader badge</li>
+
+        </ul>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Navigation -->
+      <!-- ============================= -->
+
+      <section class="roadmap-navigation">
+
+        <a href="progress.html" class="secondary-btn">
+          ← Progress
+        </a>
+
+        <a href="motivation.html" class="primary-btn">
+          Motivation →
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ============================= -->
+  <!-- Toast Notification -->
+  <!-- ============================= -->
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ============================= -->
+  <!-- Footer -->
+  <!-- ============================= -->
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>TrackMyTrader</h3>
+
+      <p>Earn. Learn. Grow.</p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">Dashboard</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="resources.html">Resources</a>
+      <a href="settings.html">Settings</a>
+
+    </div>
+
+  </footer>
+
+  <!-- ============================= -->
+  <!-- Scripts -->
+  <!-- ============================= -->
+
+  <script src="data/roadmap.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

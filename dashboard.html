@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <!-- ===================== -->
+    <!-- Sidebar -->
+    <!-- ===================== -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg" alt="logo">
+
+        <h2>TrackMyTrader</h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li class="active">
+          <a href="dashboard.html">
+            <span>🏠</span>
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="roadmap.html">
+            <span>🗺️</span>
+            Roadmap
+          </a>
+        </li>
+
+        <li>
+          <a href="resources.html">
+            <span>📚</span>
+            Resources
+          </a>
+        </li>
+
+        <li>
+          <a href="progress.html">
+            <span>📈</span>
+            Progress
+          </a>
+        </li>
+
+        <li>
+          <a href="rewards.html">
+            <span>🏆</span>
+            Rewards
+          </a>
+        </li>
+
+        <li>
+          <a href="motivation.html">
+            <span>🔥</span>
+            Motivation
+          </a>
+        </li>
+
+        <li>
+          <a href="settings.html">
+            <span>⚙️</span>
+            Settings
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="logout-box">
+
+        <button id="logoutBtn" class="logout-btn">
+
+          Logout
+
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ===================== -->
+    <!-- Main Content -->
+    <!-- ===================== -->
+
+    <main class="dashboard-main">
+
+      <!-- Top Navbar -->
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>
+
+            Welcome Back,
+
+            <span id="dashboardUsername">
+
+              Trader
+
+            </span>
+
+          </h1>
+
+          <p>
+
+            Continue your Forex learning journey.
+
+          </p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <div class="notification">
+
+            🔔
+
+          </div>
+
+          <img src="assets/userlogo.jpg" alt="User">
+
+        </div>
+
+      </header>
+
+      <!-- Quick Stats -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <h4>
+
+            Current Level
+
+          </h4>
+
+          <h2 id="currentLevel">
+
+            Level 1
+
+          </h2>
+
+          <small>
+
+            Beginner Trader
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Tradepoints
+
+          </h4>
+
+          <h2 id="tradepoints">
+
+            0
+
+          </h2>
+
+          <small>
+
+            Earn more by completing lessons
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Completed Tasks
+
+          </h4>
+
+          <h2 id="completedTasks">
+
+            0
+
+          </h2>
+
+          <small>
+
+            Keep learning every day
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Study Streak
+
+          </h4>
+
+          <h2 id="studyStreak">
+
+            0 Days
+
+          </h2>
+
+          <small>
+
+            Stay consistent
+
+          </small>
+
+        </div>
+
+      </section>
+
+      <!-- Progress Overview -->
+
+      <section class="progress-overview">
+
+        <div class="progress-card">
+
+          <h3>
+
+            Overall Progress
+
+          </h3>
+
+          <div class="progress-bar">
+
+            <div id="overallProgressBar" class="progress-fill" style="width:0%;">
+
+            </div>
+
+          </div>
+
+          <p>
+
+            <span id="overallProgress">
+
+              0%
+
+            </span>
+
+            Completed
+
+          </p>
+
+        </div>
+
+        <div class="progress-card">
+
+          <h3>
+
+            Level Progress
+
+          </h3>
+
+          <div class="progress-bar">
+
+            <div id="levelProgressBar" class="progress-fill level-fill" style="width:0%;">
+
+            </div>
+
+          </div>
+
+          <p>
+
+            XP Required for Next Level
+
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- Dashboard Cards -->
+
+      <section class="dashboard-grid">
+
+        <!-- User Profile -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            👤 Profile
+
+          </h2>
+
+          <div class="profile-info">
+
+            <p>
+
+              Username:
+
+              <strong id="profileUsername">
+
+                Trader
+
+              </strong>
+
+            </p>
+
+            <p>
+
+              Level:
+
+              <strong id="profileLevel">
+
+                1
+
+              </strong>
+
+            </p>
+
+            <p>
+
+              Tradepoints:
+
+              <strong id="profilePoints">
+
+                0
+
+              </strong>
+
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Daily Motivation -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            🔥 Daily Motivation
+
+          </h2>
+
+          <blockquote id="dailyQuote">
+
+            "Discipline beats emotion every single day."
+
+          </blockquote>
+
+          <button class="secondary-btn">
+
+            New Quote
+
+          </button>
+
+        </div>
+
+        <!-- Today's Goal -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            🎯 Today's Goal
+
+          </h2>
+
+          <ul class="goal-list">
+
+            <li>✔ Complete one roadmap lesson</li>
+
+            <li>✔ Read one learning resource</li>
+
+            <li>✔ Earn 20 Tradepoints</li>
+
+            <li>✔ Maintain your study streak</li>
+
+          </ul>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            📋 Recent Activity
+
+          </h2>
+
+          <div id="recentActivity">
+
+            <p>
+
+              No activity yet.
+
+            </p>
+
+          </div>
+
+        </div>
+        <!-- ===================== -->
+        <!-- Forex Learning Progress -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card wide-card">
+
+          <div class="card-header">
+
+            <h2>🗺 Forex Learning Roadmap</h2>
+
+            <a href="roadmap.html" class="view-all-btn">
+
+              View Full Roadmap →
+
+            </a>
+
+          </div>
+
+          <div class="stage-progress-container">
+
+            <div class="stage-progress">
+
+              <div class="stage-title">
+
+                <span>Stage 1</span>
+
+                <span>Foundations</span>
+
+              </div>
+
+              <div class="progress-bar">
+
+                <div class="progress-fill" style="width:80%;"></div>
+
+              </div>
+
+              <small>80% Completed</small>
+
+            </div>
+
+            <div class="stage-progress">
+
+              <div class="stage-title">
+
+                <span>Stage 2</span>
+
+                <span>Chart Reading</span>
+
+              </div>
+
+              <div class="progress-bar">
+
+                <div class="progress-fill" style="width:45%;"></div>
+
+              </div>
+
+              <small>45% Completed</small>
+
+            </div>
+
+            <div class="stage-progress">
+
+              <div class="stage-title">
+
+                <span>Stage 3</span>
+
+                <span>Indicators & Entries</span>
+
+              </div>
+
+              <div class="progress-bar">
+
+                <div class="progress-fill" style="width:15%;"></div>
+
+              </div>
+
+              <small>15% Completed</small>
+
+            </div>
+
+            <div class="stage-progress">
+
+              <div class="stage-title">
+
+                <span>Stage 4</span>
+
+                <span>Risk Management</span>
+
+              </div>
+
+              <div class="progress-bar">
+
+                <div class="progress-fill" style="width:0%;"></div>
+
+              </div>
+
+              <small>Not Started</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Learning Resources -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card">
+
+          <div class="card-header">
+
+            <h2>📚 Continue Learning</h2>
+
+            <a href="resources.html">
+
+              Open →
+
+            </a>
+
+          </div>
+
+          <ul class="resource-list">
+
+            <li>
+
+              <span>📖 BabyPips School of Pipsology</span>
+
+              <span class="resource-status complete">
+
+                ✔
+
+              </span>
+
+            </li>
+
+            <li>
+
+              <span>📊 TradingView Basics</span>
+
+              <span class="resource-status pending">
+
+                ⏳
+
+              </span>
+
+            </li>
+
+            <li>
+
+              <span>📈 Investopedia Forex Guide</span>
+
+              <span class="resource-status pending">
+
+                ⏳
+
+              </span>
+
+            </li>
+
+            <li>
+
+              <span>🌍 ForexFactory Calendar</span>
+
+              <span class="resource-status locked">
+
+                🔒
+
+              </span>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Rewards -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            🏆 Rewards
+
+          </h2>
+
+          <div class="reward-item">
+
+            <span>Complete Stage 1</span>
+
+            <strong>+100 TP</strong>
+
+          </div>
+
+          <div class="reward-item">
+
+            <span>Reach Level 5</span>
+
+            <strong>+250 TP</strong>
+
+          </div>
+
+          <div class="reward-item">
+
+            <span>Complete 50 Lessons</span>
+
+            <strong>+500 TP</strong>
+
+          </div>
+
+          <a href="rewards.html" class="primary-btn">
+
+            View Rewards
+
+          </a>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Achievement Badges -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            🥇 Achievements
+
+          </h2>
+
+          <div class="badge-grid">
+
+            <div class="badge unlocked">
+
+              🏅
+
+              <p>
+
+                First Lesson
+
+              </p>
+
+            </div>
+
+            <div class="badge unlocked">
+
+              📚
+
+              <p>
+
+                Beginner
+
+              </p>
+
+            </div>
+
+            <div class="badge locked">
+
+              💰
+
+              <p>
+
+                500 TP
+
+              </p>
+
+            </div>
+
+            <div class="badge locked">
+
+              👑
+
+              <p>
+
+                Level 10
+
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Weekly Statistics -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card wide-card">
+
+          <div class="card-header">
+
+            <h2>
+
+              📈 Weekly Study Progress
+
+            </h2>
+
+          </div>
+
+          <div class="chart-placeholder">
+
+            <div class="bar" style="height:40%;"></div>
+
+            <div class="bar" style="height:55%;"></div>
+
+            <div class="bar" style="height:70%;"></div>
+
+            <div class="bar" style="height:60%;"></div>
+
+            <div class="bar" style="height:85%;"></div>
+
+            <div class="bar" style="height:90%;"></div>
+
+            <div class="bar" style="height:65%;"></div>
+
+          </div>
+
+          <div class="chart-labels">
+
+            <span>Mon</span>
+
+            <span>Tue</span>
+
+            <span>Wed</span>
+
+            <span>Thu</span>
+
+            <span>Fri</span>
+
+            <span>Sat</span>
+
+            <span>Sun</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Quick Actions -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            ⚡ Quick Actions
+
+          </h2>
+
+          <div class="quick-actions">
+
+            <a href="roadmap.html" class="action-btn">
+
+              Continue Roadmap
+
+            </a>
+
+            <a href="resources.html" class="action-btn">
+
+              Study Resources
+
+            </a>
+
+            <a href="progress.html" class="action-btn">
+
+              View Progress
+
+            </a>
+
+            <a href="settings.html" class="action-btn">
+
+              Profile Settings
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- Notifications -->
+        <!-- ===================== -->
+
+        <div class="dashboard-card">
+
+          <h2>
+
+            🔔 Notifications
+
+          </h2>
+
+          <div class="notification-list">
+
+            <div class="notification-item">
+
+              🎉 You earned 50 Tradepoints!
+
+            </div>
+
+            <div class="notification-item">
+
+              📚 Finish Stage 2 to unlock new rewards.
+
+            </div>
+
+            <div class="notification-item">
+
+              🔥 Keep your study streak alive today.
+
+            </div>
+
+          </div>
+
+        </div> <!-- ===================== -->
+        <!-- Floating Action Button -->
+        <!-- ===================== -->
+
+        <button class="floating-action-btn" id="scrollTopBtn" title="Back to Top">
+
+          ⬆
+
+        </button>
+
+    </main>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- Daily Motivation Modal -->
+  <!-- ===================== -->
+
+  <div id="motivationModal" class="modal">
+
+    <div class="modal-content">
+
+      <span class="close-modal" id="closeMotivation">
+
+        &times;
+
+      </span>
+
+      <h2>
+
+        🔥 Daily Motivation
+
+      </h2>
+
+      <blockquote id="motivationQuote">
+
+        "Discipline is choosing between what you want now and what you want most."
+
+      </blockquote>
+
+      <button class="primary-btn" id="newQuoteBtn">
+
+        Show Another Quote
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- Logout Modal -->
+  <!-- ===================== -->
+
+  <div id="logoutModal" class="modal">
+
+    <div class="modal-content">
+
+      <h2>
+
+        Logout
+
+      </h2>
+
+      <p>
+
+        Are you sure you want to logout?
+
+      </p>
+
+      <div class="modal-buttons">
+
+        <button class="secondary-btn" id="cancelLogout">
+
+          Cancel
+
+        </button>
+
+        <button class="primary-btn" id="confirmLogout">
+
+          Logout
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- Achievement Popup -->
+  <!-- ===================== -->
+
+  <div id="achievementPopup" class="achievement-popup">
+
+    <div class="achievement-icon">
+
+      🏆
+
+    </div>
+
+    <div class="achievement-text">
+
+      <h3>
+
+        Achievement Unlocked!
+
+      </h3>
+
+      <p id="achievementMessage">
+
+        Welcome to TrackMyTrader.
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- Toast Notification -->
+  <!-- ===================== -->
+
+  <div id="toast" class="toast">
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- Footer -->
+  <!-- ===================== -->
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>
+
+        TrackMyTrader
+
+      </h3>
+
+      <p>
+
+        Learn Forex • Stay Consistent • Become Profitable
+
+      </p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">
+
+        Dashboard
+
+      </a>
+
+      <a href="roadmap.html">
+
+        Roadmap
+
+      </a>
+
+      <a href="resources.html">
+
+        Resources
+
+      </a>
+
+      <a href="settings.html">
+
+        Settings
+
+      </a>
+
+    </div>
+
+  </footer>
+
+  <!-- ===================== -->
+  <!-- Scripts -->
+  <!-- ===================== -->
+
+  <script src="data/roadmap.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

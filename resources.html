@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Learning Resources | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <!-- ================================= -->
+    <!-- Sidebar -->
+    <!-- ================================= -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg">
+
+        <h2>
+
+          TrackMyTrader
+
+        </h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li>
+
+          <a href="dashboard.html">
+
+            🏠 Dashboard
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="roadmap.html">
+
+            🗺 Roadmap
+
+          </a>
+
+        </li>
+
+        <li class="active">
+
+          <a href="resources.html">
+
+            📚 Resources
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="progress.html">
+
+            📈 Progress
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="rewards.html">
+
+            🏆 Rewards
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="motivation.html">
+
+            🔥 Motivation
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="settings.html">
+
+            ⚙ Settings
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- ================================= -->
+    <!-- Main Content -->
+    <!-- ================================= -->
+
+    <main class="dashboard-main">
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>
+
+            Forex Learning Resources
+
+          </h1>
+
+          <p>
+
+            Complete every resource to earn Tradepoints.
+
+          </p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <span>
+
+            Level 1
+
+          </span>
+
+        </div>
+
+      </header>
+
+      <!-- ================================= -->
+      <!-- Search -->
+      <!-- ================================= -->
+
+      <section class="search-section">
+
+        <input type="text" id="resourceSearch" placeholder="Search resources...">
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Filter Buttons -->
+      <!-- ================================= -->
+
+      <section class="filter-buttons">
+
+        <button class="primary-btn">
+
+          All
+
+        </button>
+
+        <button class="secondary-btn">
+
+          Videos
+
+        </button>
+
+        <button class="secondary-btn">
+
+          Articles
+
+        </button>
+
+        <button class="secondary-btn">
+
+          Courses
+
+        </button>
+
+        <button class="secondary-btn">
+
+          Tools
+
+        </button>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Progress -->
+      <!-- ================================= -->
+
+      <section class="roadmap-overview">
+
+        <div class="progress-card">
+
+          <h2>
+
+            Resources Completed
+
+          </h2>
+
+          <div class="progress-bar">
+
+            <div class="progress-fill" id="resourceProgress" style="width:0%;">
+
+            </div>
+
+          </div>
+
+          <p>
+
+            <span id="resourcePercent">
+
+              0%
+
+            </span>
+
+            Completed
+
+          </p>
+
+        </div>
+
+        <div class="progress-card">
+
+          <h2>
+
+            Tradepoints
+
+          </h2>
+
+          <h1 id="resourcePoints">
+
+            0 TP
+
+          </h1>
+
+        </div>
+
+        <div class="progress-card">
+
+          <h2>
+
+            Completed
+
+          </h2>
+
+          <h1 id="completedResources">
+
+            0
+
+          </h1>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 1 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            📘 Stage 1 Resources
+
+          </h2>
+
+          <span>
+
+            Forex Foundations
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              BabyPips School
+
+            </h3>
+
+            <p>
+
+              Complete the entire beginner course.
+
+            </p>
+
+            <a href="https://www.babypips.com/learn/forex" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Investopedia Forex
+
+            </h3>
+
+            <p>
+
+              Understand Forex terminology.
+
+            </p>
+
+            <a href="https://www.investopedia.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Forex.com Education
+
+            </h3>
+
+            <p>
+
+              Beginner educational articles.
+
+            </p>
+
+            <a href="https://www.forex.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 2 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            📈 Stage 2 Resources
+
+          </h2>
+
+          <span>
+
+            Chart Reading
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              TradingView
+
+            </h3>
+
+            <p>
+
+              Practice candlestick charts.
+
+            </p>
+
+            <a href="https://www.tradingview.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Babypips Candlestick Guide
+
+            </h3>
+
+            <p>
+
+              Master candlestick patterns.
+
+            </p>
+
+            <a href="https://www.babypips.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              YouTube Practice
+
+            </h3>
+
+            <p>
+
+              Watch live chart analysis.
+
+            </p>
+
+            <a href="https://www.youtube.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section><!-- ================================= -->
+      <!-- Stage 3 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            📊 Stage 3 Resources
+
+          </h2>
+
+          <span>
+
+            Indicators & Entries
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              TradingView Indicators
+
+            </h3>
+
+            <p>
+
+              Learn RSI, MACD, Moving Averages and Bollinger Bands.
+
+            </p>
+
+            <a href="https://www.tradingview.com/ideas/" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              BabyPips Indicators
+
+            </h3>
+
+            <p>
+
+              Complete indicator lessons.
+
+            </p>
+
+            <a href="https://www.babypips.com/learn" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Indicator Cheat Sheet
+
+            </h3>
+
+            <p>
+
+              Quick reference for popular indicators.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              View
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 4 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            💰 Stage 4 Resources
+
+          </h2>
+
+          <span>
+
+            Risk Management
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              MyFxBook Position Size Calculator
+
+            </h3>
+
+            <p>
+
+              Calculate proper lot sizes.
+
+            </p>
+
+            <a href="https://www.myfxbook.com" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Risk Calculator
+
+            </h3>
+
+            <p>
+
+              Practice calculating risk per trade.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Stop Loss Guide
+
+            </h3>
+
+            <p>
+
+              Learn professional stop-loss placement.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Read
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 5 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            🧪 Stage 5 Resources
+
+          </h2>
+
+          <span>
+
+            Strategy Testing
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              Trading Journal Template
+
+            </h3>
+
+            <p>
+
+              Record every trade professionally.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Download
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Backtesting Guide
+
+            </h3>
+
+            <p>
+
+              Learn how professionals backtest.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Read
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Demo Trading Practice
+
+            </h3>
+
+            <p>
+
+              Practice your strategy before risking money.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Start
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 6 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            🧠 Stage 6 Resources
+
+          </h2>
+
+          <span>
+
+            Trading Psychology
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              Trading Psychology Articles
+
+            </h3>
+
+            <p>
+
+              Build discipline and emotional control.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Read
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Daily Trading Routine
+
+            </h3>
+
+            <p>
+
+              Create habits used by professional traders.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              View
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Stage 7 Resources -->
+      <!-- ================================= -->
+
+      <section class="roadmap-stage">
+
+        <div class="stage-header">
+
+          <h2>
+
+            🚀 Stage 7 Resources
+
+          </h2>
+
+          <span>
+
+            Live Practice
+
+          </span>
+
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+
+            <h3>
+
+              Broker Comparison
+
+            </h3>
+
+            <p>
+
+              Compare trusted Forex brokers.
+
+            </p>
+
+            <a href="#" class="primary-btn">
+
+              Compare
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+          <div class="resource-card">
+
+            <h3>
+
+              Economic Calendar
+
+            </h3>
+
+            <p>
+
+              Follow important market news.
+
+            </p>
+
+            <a href="https://www.forexfactory.com/calendar" target="_blank" class="primary-btn">
+
+              Open
+
+            </a>
+
+            <label>
+
+              <input type="checkbox" class="resource-check">
+
+              Completed
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Recommended Websites -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🌐 Recommended Websites
+
+        </h2>
+
+        <div class="website-grid">
+
+          <div class="website-card">
+
+            <h3>BabyPips</h3>
+
+            <p>Complete beginner Forex course.</p>
+
+          </div>
+
+          <div class="website-card">
+
+            <h3>TradingView</h3>
+
+            <p>Charts, indicators and ideas.</p>
+
+          </div>
+
+          <div class="website-card">
+
+            <h3>Investopedia</h3>
+
+            <p>Trading concepts explained.</p>
+
+          </div>
+
+          <div class="website-card">
+
+            <h3>ForexFactory</h3>
+
+            <p>Economic calendar & community.</p>
+
+          </div>
+
+          <div class="website-card">
+
+            <h3>MyFxBook</h3>
+
+            <p>Trading statistics & calculators.</p>
+
+          </div>
+
+        </div>
+
+      </section><!-- ================================= -->
+      <!-- Resource Statistics -->
+      <!-- ================================= -->
+
+      <section class="resource-stats">
+
+        <div class="dashboard-card stat-box">
+
+          <h3>
+
+            Total Resources
+
+          </h3>
+
+          <h1>
+
+            21
+
+          </h1>
+
+        </div>
+
+        <div class="dashboard-card stat-box">
+
+          <h3>
+
+            Completed
+
+          </h3>
+
+          <h1 id="completedResourceCount">
+
+            0
+
+          </h1>
+
+        </div>
+
+        <div class="dashboard-card stat-box">
+
+          <h3>
+
+            Remaining
+
+          </h3>
+
+          <h1 id="remainingResourceCount">
+
+            21
+
+          </h1>
+
+        </div>
+
+        <div class="dashboard-card stat-box">
+
+          <h3>
+
+            Completion
+
+          </h3>
+
+          <h1 id="resourceCompletion">
+
+            0%
+
+          </h1>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Achievement Section -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🏆 Resource Achievements
+
+        </h2>
+
+        <div class="achievement-grid">
+
+          <div class="achievement locked">
+
+            📘
+
+            <p>
+
+              Read 5 Resources
+
+            </p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            📚
+
+            <p>
+
+              Read 10 Resources
+
+            </p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            🎓
+
+            <p>
+
+              Complete BabyPips
+
+            </p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            👑
+
+            <p>
+
+              Complete Every Resource
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Daily Study Recommendation -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📅 Today's Study Plan
+
+        </h2>
+
+        <ul class="tips-list">
+
+          <li>✔ Read one BabyPips lesson.</li>
+
+          <li>✔ Spend 30 minutes on TradingView.</li>
+
+          <li>✔ Review one chart pattern.</li>
+
+          <li>✔ Read one trading psychology article.</li>
+
+          <li>✔ Update your trading journal.</li>
+
+        </ul>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Motivation -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🔥 Daily Motivation
+
+        </h2>
+
+        <blockquote id="resourceQuote">
+
+          "Knowledge without practice never becomes skill."
+
+        </blockquote>
+
+        <button id="newResourceQuote" class="secondary-btn">
+
+          New Quote
+
+        </button>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Learning Tips -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          💡 Tips for Better Learning
+
+        </h2>
+
+        <ul class="tips-list">
+
+          <li>📚 Never rush through lessons.</li>
+
+          <li>📈 Open TradingView while studying.</li>
+
+          <li>📝 Take handwritten notes.</li>
+
+          <li>🎯 Complete the roadmap before live trading.</li>
+
+          <li>💰 Risk Management is more important than strategy.</li>
+
+          <li>🔥 Stay consistent every day.</li>
+
+        </ul>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Quick Navigation -->
+      <!-- ================================= -->
+
+      <section class="roadmap-navigation">
+
+        <a href="roadmap.html" class="secondary-btn">
+
+          ← Back To Roadmap
+
+        </a>
+
+        <a href="progress.html" class="primary-btn">
+
+          View Progress →
+
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ================================= -->
+  <!-- Toast Notification -->
+  <!-- ================================= -->
+
+  <div id="toast" class="toast">
+
+  </div>
+
+  <!-- ================================= -->
+  <!-- Footer -->
+  <!-- ================================= -->
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>
+
+        TrackMyTrader
+
+      </h3>
+
+      <p>
+
+        Learn • Practice • Improve • Repeat
+
+      </p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">
+
+        Dashboard
+
+      </a>
+
+      <a href="roadmap.html">
+
+        Roadmap
+
+      </a>
+
+      <a href="progress.html">
+
+        Progress
+
+      </a>
+
+      <a href="settings.html">
+
+        Settings
+
+      </a>
+
+    </div>
+
+  </footer>
+
+  <!-- ================================= -->
+  <!-- Scripts -->
+  <!-- ================================= -->
+
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

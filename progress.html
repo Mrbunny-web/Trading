@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Progress | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <!-- ============================= -->
+    <!-- Sidebar -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg" alt="Logo">
+
+        <h2>
+
+          TrackMyTrader
+
+        </h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li>
+
+          <a href="dashboard.html">
+
+            🏠 Dashboard
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="roadmap.html">
+
+            🗺 Roadmap
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="resources.html">
+
+            📚 Resources
+
+          </a>
+
+        </li>
+
+        <li class="active">
+
+          <a href="progress.html">
+
+            📈 Progress
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="rewards.html">
+
+            🏆 Rewards
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="motivation.html">
+
+            🔥 Motivation
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a href="settings.html">
+
+            ⚙ Settings
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- ============================= -->
+    <!-- Main Content -->
+    <!-- ============================= -->
+
+    <main class="dashboard-main">
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>
+
+            Learning Progress Dashboard
+
+          </h1>
+
+          <p>
+
+            Track every milestone on your Forex journey.
+
+          </p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <span id="userLevel">
+
+            Level 1
+
+          </span>
+
+        </div>
+
+      </header>
+
+      <!-- ============================= -->
+      <!-- Overview Cards -->
+      <!-- ============================= -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <h4>
+
+            Overall Progress
+
+          </h4>
+
+          <h2 id="overallProgressValue">
+
+            0%
+
+          </h2>
+
+          <small>
+
+            Across Roadmap & Resources
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Current Level
+
+          </h4>
+
+          <h2 id="currentLevel">
+
+            1
+
+          </h2>
+
+          <small>
+
+            Beginner Trader
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Tradepoints
+
+          </h4>
+
+          <h2 id="totalPoints">
+
+            0
+
+          </h2>
+
+          <small>
+
+            Keep Learning
+
+          </small>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h4>
+
+            Study Streak
+
+          </h4>
+
+          <h2 id="studyStreak">
+
+            0 Days
+
+          </h2>
+
+          <small>
+
+            Stay Consistent
+
+          </small>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Overall Progress -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📈 Overall Progress
+
+        </h2>
+
+        <div class="progress-bar">
+
+          <div class="progress-fill" id="overallProgressBar" style="width:0%;">
+
+          </div>
+
+        </div>
+
+        <p>
+
+          <span id="overallPercentage">
+
+            0%
+
+          </span>
+
+          Completed
+
+        </p>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Level Progress -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🏆 Level Progress
+
+        </h2>
+
+        <div class="progress-bar">
+
+          <div class="progress-fill" id="levelProgressBar" style="width:0%;">
+
+          </div>
+
+        </div>
+
+        <p>
+
+          XP Required For Next Level
+
+        </p>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Roadmap Progress -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🗺 Roadmap Completion
+
+        </h2>
+
+        <div class="progress-bar">
+
+          <div class="progress-fill" id="roadmapProgressBar" style="width:0%;">
+
+          </div>
+
+        </div>
+
+        <p>
+
+          Completed Lessons
+
+          <span id="roadmapCompleted">
+
+            0 / 70
+
+          </span>
+
+        </p>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Resources Progress -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📚 Learning Resources
+
+        </h2>
+
+        <div class="progress-bar">
+
+          <div class="progress-fill" id="resourceProgressBar" style="width:0%;">
+
+          </div>
+
+        </div>
+
+        <p>
+
+          Completed Resources
+
+          <span id="resourceCompleted">
+
+            0 / 21
+
+          </span>
+
+        </p>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Weekly Study Chart -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📅 Weekly Study Activity
+
+        </h2>
+
+        <div class="chart-placeholder">
+
+          <div class="bar" style="height:30%;"></div>
+
+          <div class="bar" style="height:50%;"></div>
+
+          <div class="bar" style="height:65%;"></div>
+
+          <div class="bar" style="height:80%;"></div>
+
+          <div class="bar" style="height:70%;"></div>
+
+          <div class="bar" style="height:95%;"></div>
+
+          <div class="bar" style="height:60%;"></div>
+
+        </div>
+
+        <div class="chart-labels">
+
+          <span>Mon</span>
+
+          <span>Tue</span>
+
+          <span>Wed</span>
+
+          <span>Thu</span>
+
+          <span>Fri</span>
+
+          <span>Sat</span>
+
+          <span>Sun</span>
+
+        </div>
+
+      </section>
+
+      <!-- ============================= -->
+      <!-- Monthly Statistics -->
+      <!-- ============================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📊 Monthly Statistics
+
+        </h2>
+
+        <table class="progress-table">
+
+          <thead>
+
+            <tr>
+
+              <th>Metric</th>
+
+              <th>Value</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr>
+
+              <td>Lessons Completed</td>
+
+              <td id="monthLessons">
+
+                0
+
+              </td>
+
+            </tr>
+
+            <tr>
+
+              <td>Resources Completed</td>
+
+              <td id="monthResources">
+
+                0
+
+              </td>
+
+            </tr>
+
+            <tr>
+
+              <td>Tradepoints Earned</td>
+
+              <td id="monthPoints">
+
+                0
+
+              </td>
+
+            </tr>
+
+            <tr>
+
+              <td>Study Hours</td>
+
+              <td id="studyHours">
+
+                0 hrs
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section><!-- ================================= -->
+      <!-- Achievement Timeline -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🏅 Achievement Timeline
+
+        </h2>
+
+        <div class="achievement-grid">
+
+          <div class="achievement unlocked">
+
+            🥉
+
+            <h4>First Lesson</h4>
+
+            <p>Complete your first roadmap lesson.</p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            🥈
+
+            <h4>Level 5</h4>
+
+            <p>Reach Level 5 to unlock.</p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            🥇
+
+            <h4>Roadmap Master</h4>
+
+            <p>Complete all roadmap stages.</p>
+
+          </div>
+
+          <div class="achievement locked">
+
+            👑
+
+            <h4>Forex Champion</h4>
+
+            <p>Complete every lesson and resource.</p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Learning Goals -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🎯 Learning Goals
+
+        </h2>
+
+        <div class="goal-list">
+
+          <div class="goal-item">
+
+            <span>✔ Complete Stage 1</span>
+
+            <span>0%</span>
+
+          </div>
+
+          <div class="goal-item">
+
+            <span>✔ Finish BabyPips Course</span>
+
+            <span>0%</span>
+
+          </div>
+
+          <div class="goal-item">
+
+            <span>✔ Reach 500 Tradepoints</span>
+
+            <span>0%</span>
+
+          </div>
+
+          <div class="goal-item">
+
+            <span>✔ Maintain 30-Day Streak</span>
+
+            <span>0%</span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Tradepoints History -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          💰 Recent Tradepoints
+
+        </h2>
+
+        <table class="progress-table">
+
+          <thead>
+
+            <tr>
+
+              <th>Date</th>
+
+              <th>Activity</th>
+
+              <th>Points</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="pointsHistory">
+
+            <tr>
+
+              <td>-</td>
+
+              <td>No activities yet</td>
+
+              <td>0</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Study Insights -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          📖 Study Insights
+
+        </h2>
+
+        <div class="insight-grid">
+
+          <div class="insight-card">
+
+            <h3>
+
+              Strongest Area
+
+            </h3>
+
+            <p id="strongestArea">
+
+              —
+
+            </p>
+
+          </div>
+
+          <div class="insight-card">
+
+            <h3>
+
+              Needs Improvement
+
+            </h3>
+
+            <p id="weakestArea">
+
+              —
+
+            </p>
+
+          </div>
+
+          <div class="insight-card">
+
+            <h3>
+
+              Estimated Completion
+
+            </h3>
+
+            <p id="completionEstimate">
+
+              —
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Progress Actions -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          ⚙ Progress Actions
+
+        </h2>
+
+        <div class="button-group">
+
+          <button id="exportProgress" class="primary-btn">
+
+            📤 Export Progress
+
+          </button>
+
+          <button id="importProgress" class="secondary-btn">
+
+            📥 Import Progress
+
+          </button>
+
+          <button id="resetProgress" class="danger-btn">
+
+            🔄 Reset Progress
+
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Daily Motivation -->
+      <!-- ================================= -->
+
+      <section class="dashboard-card">
+
+        <h2>
+
+          🔥 Daily Motivation
+
+        </h2>
+
+        <blockquote id="progressQuote">
+
+          Success comes from consistent execution, not perfect predictions.
+
+        </blockquote>
+
+        <button id="newProgressQuote" class="secondary-btn">
+
+          New Quote
+
+        </button>
+
+      </section>
+
+      <!-- ================================= -->
+      <!-- Quick Navigation -->
+      <!-- ================================= -->
+
+      <section class="roadmap-navigation">
+
+        <a href="resources.html" class="secondary-btn">
+
+          ← Learning Resources
+
+        </a>
+
+        <a href="rewards.html" class="primary-btn">
+
+          Rewards →
+
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ================================= -->
+  <!-- Toast Notification -->
+  <!-- ================================= -->
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ================================= -->
+  <!-- Footer -->
+  <!-- ================================= -->
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>
+
+        TrackMyTrader
+
+      </h3>
+
+      <p>
+
+        Learn • Practice • Improve • Repeat
+
+      </p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">Dashboard</a>
+
+      <a href="roadmap.html">Roadmap</a>
+
+      <a href="resources.html">Resources</a>
+
+      <a href="settings.html">Settings</a>
+
+    </div>
+
+  </footer>
+
+  <!-- ================================= -->
+  <!-- Scripts -->
+  <!-- ================================= -->
+
+  <script src="data/roadmap.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

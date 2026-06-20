@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Profile | TrackMyTrader</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-container">
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>TrackMyTrader</h2>
+
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="roadmap.html">🗺 Roadmap</a></li>
+        <li><a href="resources.html">📚 Resources</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="rewards.html">🏆 Rewards</a></li>
+        <li><a href="motivation.html">🔥 Motivation</a></li>
+        <li class="active"><a href="settings.html">⚙ Settings</a></li>
+
+      </ul>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="top-navbar">
+
+        <div>
+
+          <h1>Profile & Settings</h1>
+
+          <p>Customize your identity and app experience.</p>
+
+        </div>
+
+        <div class="top-profile">
+
+          <span id="userLevel">Level 1</span>
+
+        </div>
+
+      </header>
+
+      <section class="dashboard-card">
+
+        <h2>👤 Profile</h2>
+
+        <div class="profile-grid">
+
+          <label class="profile-avatar">
+
+            <span>Avatar</span>
+
+            <div class="avatar-options" id="avatarOptions">
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg" checked>
+
+                <span>🦁</span>
+
+                <small>Lion</small>
+
+              </label>
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg">
+
+                <span>🐺</span>
+
+                <small>Wolf</small>
+
+              </label>
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg">
+
+                <span>🐅</span>
+
+                <small>Tiger</small>
+
+              </label>
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg">
+
+                <span>🦊</span>
+
+                <small>Fox</small>
+
+              </label>
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg">
+
+                <span>🐉</span>
+
+                <small>Dragon</small>
+
+              </label>
+
+              <label class="avatar-option">
+
+                <input type="radio" name="avatar" value="assets/logo.jpg">
+
+                <span>🦈</span>
+
+                <small>Shark</small>
+
+              </label>
+
+            </div>
+
+          </label>
+
+          <div class="profile-field">
+
+            <span>Display name</span>
+
+            <input type="text" id="displayName" placeholder="Enter display name" maxlength="24">
+
+          </div>
+
+          <div class="profile-field">
+
+            <span>Bio</span>
+
+            <textarea id="profileBio" rows="3" placeholder="Quick intro about your trading journey" maxlength="180"></textarea>
+
+          </div>
+
+          <div class="profile-stats">
+
+            <div class="stat-pill">
+
+              <small>Level</small>
+
+              <strong id="profileLevelStat">1</strong>
+
+            </div>
+
+            <div class="stat-pill">
+
+              <small>XP</small>
+
+              <strong id="profileXPStat">0</strong>
+
+            </div>
+
+            <div class="stat-pill">
+
+              <small>TradePoints</small>
+
+              <strong id="profileTPStat">0</strong>
+
+            </div>
+
+            <div class="stat-pill">
+
+              <small>Lessons</small>
+
+              <strong id="profileLessonStat">0</strong>
+
+            </div>
+
+            <div class="stat-pill">
+
+              <small>Joined</small>
+
+              <strong id="profileJoinedStat">—</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="button-row">
+
+          <button id="saveProfile" class="primary-btn">💾 Save Profile</button>
+
+          <button id="resetProfile" class="secondary-btn">↺ Reset Profile</button>
+
+        </div>
+
+      </section>
+
+      <section class="dashboard-card">
+
+        <h2>🎛 App Preferences</h2>
+
+        <div class="preference-grid">
+
+          <div class="preference-item">
+
+            <span>Theme</span>
+
+            <select id="settingTheme">
+
+              <option value="dark">Dark</option>
+
+              <option value="light">Light</option>
+
+            </select>
+
+          </div>
+
+          <div class="preference-item">
+
+            <span>Notifications</span>
+
+            <label class="switch">
+
+              <input type="checkbox" id="settingNotifications">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+          <div class="preference-item">
+
+            <span>Animations</span>
+
+            <label class="switch">
+
+              <input type="checkbox" id="settingAnimations">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+          <div class="preference-item">
+
+            <span>Sounds</span>
+
+            <label class="switch">
+
+              <input type="checkbox" id="settingSounds">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+          <div class="preference-item">
+
+            <span>Language</span>
+
+            <select id="settingLanguage">
+
+              <option value="English">English</option>
+
+              <option value="Hindi">Hindi</option>
+
+              <option value="Spanish">Spanish</option>
+
+              <option value="French">French</option>
+
+              <option value="German">German</option>
+
+            </select>
+
+          </div>
+
+          <div class="preference-item">
+
+            <span>Auto Save</span>
+
+            <label class="switch">
+
+              <input type="checkbox" id="settingAutoSave">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="dashboard-card">
+
+        <h2>💾 Data Management</h2>
+
+        <div class="button-group">
+
+          <button id="exportSettings" class="primary-btn">📤 Export Settings</button>
+
+          <button id="importSettings" class="secondary-btn">📥 Import Settings</button>
+
+          <button id="resetSettings" class="danger-btn">🗑 Reset Settings</button>
+
+          <input type="file" id="importSettingsInput" accept=".json" style="display:none;">
+
+        </div>
+
+      </section>
+
+      <section class="dashboard-card">
+
+        <h2>🎨 Appearance Preview</h2>
+
+        <p>Save your profile and preferences. Theme changes apply instantly across all pages.</p>
+
+      </section>
+
+      <section class="roadmap-navigation">
+
+        <a href="progress.html" class="secondary-btn">← Progress</a>
+
+        <a href="dashboard.html" class="primary-btn">Dashboard →</a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="dashboard-footer">
+
+    <div class="footer-left">
+
+      <h3>TrackMyTrader</h3>
+
+      <p>Your profile. Your rules. Your journey.</p>
+
+    </div>
+
+    <div class="footer-right">
+
+      <a href="dashboard.html">Dashboard</a>
+
+      <a href="roadmap.html">Roadmap</a>
+
+      <a href="resources.html">Resources</a>
+
+      <a href="progress.html">Progress</a>
+
+      <a href="settings.html">Settings</a>
+
+    </div>
+
+  </footer>
+
+  <script src="data/roadmap.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="data/quotes.js"></script>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/motivation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
