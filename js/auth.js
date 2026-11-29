@@ -19,11 +19,133 @@ const AUTH_KEYS = {
 
 };
 
+const AUTH_SESSION_DURATION =
+
+  1000 * 60 * 60 * 24; // 24 Hours
+
+/* Passwords are stored as PBKDF2-SHA256 hashes with a per-account
+   random salt. Plaintext passwords are never written to storage. */
+
+const PASSWORD_HASH = {
+
+  ALGORITHM: "PBKDF2",
+
+  HASH: "SHA-256",
+
+  ITERATIONS: 210000,
+
+  SALT_BYTES: 16,
+
+  KEY_BITS: 256
+
+};
+
+const MIN_PASSWORD_LENGTH = 8;
+
+/* =========================================================
+   Password Hashing
+========================================================= */
+
+function hashingAvailable() {
+
+  return typeof crypto !== "undefined" &&
+
+    crypto.subtle &&
+
+    typeof crypto.subtle.deriveBits === "function";
+
+}
+
+function toHex(buffer) {
+
+  return Array.from(new Uint8Array(buffer))
+
+    .map(function (byte) {
+
+      return byte.toString(16).padStart(2, "0");
+
+    })
+
+    .join("");
+
+}
+
+function randomSalt() {
+
+  const bytes = new Uint8Array(PASSWORD_HASH.SALT_BYTES);
+
+  crypto.getRandomValues(bytes);
+
+  return toHex(bytes);
+
+}
+
+async function hashPassword(password, salt) {
+
+  const encoder = new TextEncoder();
+
+  const key = await crypto.subtle.importKey(
+
+    "raw",
+
+    encoder.encode(password),
+
+    PASSWORD_HASH.ALGORITHM,
+
+    false,
+
+    ["deriveBits"]
+
+  );
+
+  const bits = await crypto.subtle.deriveBits(
+
+    {
+
+      name: PASSWORD_HASH.ALGORITHM,
+
+      salt: encoder.encode(salt),
+
+      iterations: PASSWORD_HASH.ITERATIONS,
+
+      hash: PASSWORD_HASH.HASH
+
+    },
+
+    key,
+
+    PASSWORD_HASH.KEY_BITS
+
+  );
+
+  return toHex(bits);
+
+}
+
+/* Credentials stay in the per-account record; the app-level user
+   object never carries a password or a hash. */
+
+function publicUser(user) {
+
+  const copy = { ...user };
+
+  delete copy.password;
+
+  delete copy.passwordHash;
+
+  delete copy.salt;
+
+  return copy;
+
+}
+
 /* =========================================================
    Session Management
 ========================================================= */
 
 function createSession(user) {
+
+  const now = Date.now();
 
   localStorage.setItem(
 
@@ -31,11 +153,11 @@ function createSession(user) {
 
     JSON.stringify({
 
-      loggedIn: true,
+      user: user.name,
 
-      loginTime: Date.now(),
+      loginTime: now,
 
-      user: user.name
+      expiresAt: now + AUTH_SESSION_DURATION
 
     })
 
@@ -59,11 +181,33 @@ function getSession() {
 
   );
 
-  return session
+  if (!session) return null;
 
-    ? JSON.parse(session)
+  try {
 
-    : null;
+    const parsed = JSON.parse(session);
+
+    if (
+
+      !parsed ||
+
+      typeof parsed.user !== "string" ||
+
+      typeof parsed.expiresAt !== "number"
+
+    ) {
+
+      return null;
+
+    }
+
+    return parsed;
+
+  } catch (error) {
+
+    return null;
+
+  }
 
 }
 
@@ -72,7 +216,22 @@ function isLoggedIn() {
 
   const session = getSession();
 
-  return session && session.loggedIn;
+  if (!session) return false;
+
+  if (Date.now() > session.expiresAt) {
+
+    destroySession();
+
+    return false;
+
+  }
+
+  /* A session is only honoured while the account record it names
+     still exists. This is still a client-side check: anyone with
+     devtools access can create both records. Real authentication
+     needs a server. */
+
+  return localStorage.getItem("tmt_user_" + session.user) !== null;
 
 }
 
@@ -80,7 +239,7 @@ function isLoggedIn() {
    Login
 ========================================================= */
 
-function login(username, password) {
+async function login(username, password) {
   username = username.trim();
   password = password.trim();
 
@@ -88,8 +247,12 @@ function login(username, password) {
     showToast("Error", "Username is too short.", "error");
     return false;
   }
-  if (password.length < 4) {
-    showToast("Error", "Password is too short.", "error");
+  if (!password) {
+    showToast("Error", "Please enter your password.", "error");
+    return false;
+  }
+  if (!hashingAvailable()) {
+    showToast("Error", "This browser cannot hash passwords safely. Please use a current browser over HTTPS.", "error");
     return false;
   }
 
@@ -99,23 +262,50 @@ function login(username, password) {
 
   if (storedData) {
     const parsed = JSON.parse(storedData);
-    if (parsed.password !== password) {
+
+    if (parsed.passwordHash && parsed.salt) {
+      const attempt = await hashPassword(password, parsed.salt);
+      if (attempt !== parsed.passwordHash) {
+        showToast("Error", "Incorrect password.", "error");
+        return false;
+      }
+    } else if (typeof parsed.password === "string") {
+      /* Legacy record written by an older version that stored the
+         password in plaintext: verify it once, then replace it. */
+      if (parsed.password !== password) {
+        showToast("Error", "Incorrect password.", "error");
+        return false;
+      }
+      delete parsed.password;
+      parsed.salt = randomSalt();
+      parsed.passwordHash = await hashPassword(password, parsed.salt);
+      localStorage.setItem(storedKey, JSON.stringify(parsed));
+    } else {
       showToast("Error", "Incorrect password.", "error");
       return false;
     }
+
     user = parsed;
     showToast("Login", "Welcome back, " + username + "!");
   } else {
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      showToast("Error", "Password must be at least " + MIN_PASSWORD_LENGTH + " characters.", "error");
+      return false;
+    }
+
+    const salt = randomSalt();
+
     user = {
       ...DEFAULT_USER,
       name: username,
-      password: password
+      salt: salt,
+      passwordHash: await hashPassword(password, salt)
     };
     localStorage.setItem(storedKey, JSON.stringify(user));
     showToast("Account Created", "Welcome, " + username + "! Your account has been created.");
-    
+
     resetRoadmap();
-    saveUser(user);
+    saveUser(publicUser(user));
 
     createSession(user);
     setTimeout(() => {
@@ -124,7 +314,7 @@ function login(username, password) {
     return true;
   }
 
-  saveUser(user);
+  saveUser(publicUser(user));
   createSession(user);
   setTimeout(() => {
     window.location.href = "dashboard.html";
@@ -196,7 +386,6 @@ function clearRememberedUser() {
 ========================================================= */
 
 function initializeLoginForm() {
-  console.log('initializeLoginForm called');
 
   const form = document.getElementById("loginForm");
 
@@ -214,11 +403,19 @@ function initializeLoginForm() {
     }
   }
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
     const username = usernameInput ? usernameInput.value : "";
     const password = passwordInput ? passwordInput.value : "";
-    const success = login(username, password);
+
+    let success = false;
+    try {
+      success = await login(username, password);
+    } catch (error) {
+      console.error("Login failed:", error);
+      showToast("Error", "Something went wrong while signing in.", "error");
+    }
+
     if (success) {
       if (rememberBox && rememberBox.checked) {
         rememberUser(username);
@@ -330,11 +527,6 @@ function redirectLoggedUser() {
    Session Timeout
 ========================================================= */
 
-const SESSION_DURATION =
-
-  1000 * 60 * 60 * 24; // 24 Hours
-
-
 function validateSession() {
 
   const session = getSession();
@@ -345,9 +537,7 @@ function validateSession() {
 
   if (
 
-    now - session.loginTime >
-
-    SESSION_DURATION
+    now > session.expiresAt
 
   ) {
 
@@ -511,16 +701,5 @@ document.addEventListener(
   "DOMContentLoaded",
 
   initializeAuthentication
-
-);
-
-
-/* =========================================================
-   Console
-========================================================= */
-
-console.log(
-
-  "auth.js loaded successfully."
 
 );
