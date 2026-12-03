@@ -1,5 +1,7 @@
 # TrackMyTrader
 
+**Live site:** https://tradinghubfortraders.netlify.app/
+
 A web application to track forex trading progress, resources, and rewards.
 
 ## Project Structure
